@@ -1,0 +1,685 @@
+<?xml version="1.0"?>
+<!-- made by make_three_world.py : 3 omni robots side by side + path lines + legend -->
+<sdf version="1.9">
+  <world name="omni_three">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <scene><shadows>false</shadows><grid>false</grid><ambient>0.6 0.6 0.6 1</ambient><background>0.85 0.88 0.92 1</background></scene>
+    <light type="directional" name="sun"><cast_shadows>false</cast_shadows><pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><direction>-0.3 0.3 -0.9</direction></light>
+    <model name="ground"><static>true</static><link name="link">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry></collision>
+      <visual name="v"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        <material><ambient>0.75 0.75 0.75 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+    </link></model>
+    <model name="circle_path"><static>true</static><link name="l">
+      <visual name="s0"><pose>1.998 -1.556 0.002 0 0 1.6145</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s1"><pose>1.990 -1.469 0.002 0 0 1.7020</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s2"><pose>1.975 -1.383 0.002 0 0 1.7895</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s3"><pose>1.953 -1.299 0.002 0 0 1.8770</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s4"><pose>1.923 -1.217 0.002 0 0 1.9645</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s5"><pose>1.886 -1.138 0.002 0 0 2.0520</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s6"><pose>1.842 -1.062 0.002 0 0 2.1395</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s7"><pose>1.792 -0.990 0.002 0 0 2.2270</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s8"><pose>1.735 -0.924 0.002 0 0 2.3145</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s9"><pose>1.673 -0.862 0.002 0 0 2.4020</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s10"><pose>1.606 -0.806 0.002 0 0 2.4895</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s11"><pose>1.535 -0.756 0.002 0 0 2.5770</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s12"><pose>1.459 -0.712 0.002 0 0 2.6645</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s13"><pose>1.379 -0.676 0.002 0 0 2.7520</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s14"><pose>1.297 -0.646 0.002 0 0 2.8395</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s15"><pose>1.213 -0.624 0.002 0 0 2.9270</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s16"><pose>1.127 -0.609 0.002 0 0 3.0145</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s17"><pose>1.039 -0.602 0.002 0 0 3.1020</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s18"><pose>0.952 -0.602 0.002 0 0 -3.0936</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s19"><pose>0.865 -0.610 0.002 0 0 -3.0061</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s20"><pose>0.779 -0.626 0.002 0 0 -2.9186</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s21"><pose>0.695 -0.649 0.002 0 0 -2.8311</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s22"><pose>0.613 -0.679 0.002 0 0 -2.7436</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s23"><pose>0.534 -0.716 0.002 0 0 -2.6561</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s24"><pose>0.458 -0.761 0.002 0 0 -2.5686</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s25"><pose>0.387 -0.811 0.002 0 0 -2.4811</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s26"><pose>0.321 -0.868 0.002 0 0 -2.3936</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s27"><pose>0.259 -0.930 0.002 0 0 -2.3061</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s28"><pose>0.203 -0.997 0.002 0 0 -2.2186</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s29"><pose>0.154 -1.069 0.002 0 0 -2.1311</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s30"><pose>0.111 -1.145 0.002 0 0 -2.0436</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s31"><pose>0.074 -1.224 0.002 0 0 -1.9561</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s32"><pose>0.045 -1.307 0.002 0 0 -1.8686</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s33"><pose>0.023 -1.391 0.002 0 0 -1.7811</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s34"><pose>0.008 -1.478 0.002 0 0 -1.6936</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s35"><pose>0.002 -1.565 0.002 0 0 -1.6061</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s36"><pose>0.002 -1.652 0.002 0 0 -1.5186</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s37"><pose>0.011 -1.739 0.002 0 0 -1.4311</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s38"><pose>0.027 -1.825 0.002 0 0 -1.3436</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s39"><pose>0.050 -1.909 0.002 0 0 -1.2561</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s40"><pose>0.081 -1.991 0.002 0 0 -1.1686</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s41"><pose>0.118 -2.070 0.002 0 0 -1.0811</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s42"><pose>0.163 -2.145 0.002 0 0 -0.9936</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s43"><pose>0.214 -2.216 0.002 0 0 -0.9061</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s44"><pose>0.270 -2.283 0.002 0 0 -0.8186</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s45"><pose>0.333 -2.344 0.002 0 0 -0.7311</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s46"><pose>0.400 -2.399 0.002 0 0 -0.6436</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s47"><pose>0.473 -2.448 0.002 0 0 -0.5561</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s48"><pose>0.549 -2.491 0.002 0 0 -0.4686</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s49"><pose>0.628 -2.527 0.002 0 0 -0.3811</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s50"><pose>0.711 -2.556 0.002 0 0 -0.2936</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s51"><pose>0.796 -2.578 0.002 0 0 -0.2061</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s52"><pose>0.882 -2.592 0.002 0 0 -0.1186</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s53"><pose>0.969 -2.599 0.002 0 0 -0.0311</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s54"><pose>1.056 -2.597 0.002 0 0 0.0564</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s55"><pose>1.143 -2.589 0.002 0 0 0.1439</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s56"><pose>1.229 -2.572 0.002 0 0 0.2314</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s57"><pose>1.313 -2.549 0.002 0 0 0.3189</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s58"><pose>1.395 -2.518 0.002 0 0 0.4064</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s59"><pose>1.474 -2.480 0.002 0 0 0.4939</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s60"><pose>1.549 -2.435 0.002 0 0 0.5814</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s61"><pose>1.619 -2.384 0.002 0 0 0.6689</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s62"><pose>1.686 -2.327 0.002 0 0 0.7564</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s63"><pose>1.746 -2.264 0.002 0 0 0.8439</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s64"><pose>1.802 -2.196 0.002 0 0 0.9314</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s65"><pose>1.851 -2.124 0.002 0 0 1.0189</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s66"><pose>1.893 -2.047 0.002 0 0 1.1064</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s67"><pose>1.929 -1.968 0.002 0 0 1.1939</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s68"><pose>1.957 -1.885 0.002 0 0 1.2814</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s69"><pose>1.979 -1.800 0.002 0 0 1.3689</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s70"><pose>1.993 -1.714 0.002 0 0 1.4564</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s71"><pose>1.999 -1.639 0.002 0 0 1.5314</pose>
+        <geometry><box><size>0.092 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="start"><pose>2.000 -1.600 0.002 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.003</length></cylinder></geometry>
+        <transparency>0.3</transparency><material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material></visual>
+    </link></model>
+    <model name="circle">
+      <pose>2.000 -1.600 0.096 0 0 1.5708</pose>
+      <link name="base">
+        <gravity>false</gravity>
+        <inertial><mass>3.0</mass><inertia><ixx>0.03</ixx><iyy>0.03</iyy><izz>0.05</izz></inertia></inertial>
+        <visual name="body"><geometry><cylinder><radius>0.240</radius><length>0.128</length></cylinder></geometry>
+          <material><ambient>1.00 0.55 0.10 1.00</ambient><diffuse>1.00 0.55 0.10 1.00</diffuse></material></visual>
+        <visual name="front"><pose>0.240 0 0.080 0 0 0</pose><geometry><box><size>0.160 0.064 0.032</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="wheel1"><pose>0.138 0.238 -0.048 1.5708 0 2.6180</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <visual name="wheel2"><pose>-0.275 0.000 -0.048 1.5708 0 4.7124</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <visual name="wheel3"><pose>0.138 -0.238 -0.048 1.5708 0 0.5236</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>circle_odom</odom_frame><robot_base_frame>circle</robot_base_frame><dimensions>2</dimensions>
+        <odom_publish_frequency>50</odom_publish_frequency>
+      </plugin>
+    </model>
+    <model name="rectangle_path"><static>true</static><link name="l">
+      <visual name="s0"><pose>2.844 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s1"><pose>2.931 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s2"><pose>3.019 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s3"><pose>3.106 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s4"><pose>3.194 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s5"><pose>3.281 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s6"><pose>3.369 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s7"><pose>3.456 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s8"><pose>3.544 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s9"><pose>3.631 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s10"><pose>3.719 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s11"><pose>3.806 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s12"><pose>3.894 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s13"><pose>3.981 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s14"><pose>4.069 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s15"><pose>4.156 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s16"><pose>4.244 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s17"><pose>4.331 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s18"><pose>4.419 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s19"><pose>4.506 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s20"><pose>4.594 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s21"><pose>4.681 -2.200 0.002 0 0 0.0000</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s22"><pose>4.762 -2.181 0.002 0 0 0.4678</pose>
+        <geometry><box><size>0.114 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s23"><pose>4.800 -2.118 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s24"><pose>4.800 -2.029 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s25"><pose>4.800 -1.941 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s26"><pose>4.800 -1.853 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s27"><pose>4.800 -1.764 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s28"><pose>4.800 -1.676 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s29"><pose>4.800 -1.587 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s30"><pose>4.800 -1.499 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s31"><pose>4.800 -1.411 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s32"><pose>4.800 -1.322 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s33"><pose>4.800 -1.234 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s34"><pose>4.800 -1.145 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s35"><pose>4.800 -1.057 0.002 0 0 1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s36"><pose>4.756 -1.006 0.002 0 0 2.9982</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s37"><pose>4.669 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s38"><pose>4.581 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s39"><pose>4.494 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s40"><pose>4.406 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s41"><pose>4.319 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s42"><pose>4.231 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s43"><pose>4.144 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s44"><pose>4.056 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s45"><pose>3.969 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s46"><pose>3.881 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s47"><pose>3.794 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s48"><pose>3.706 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s49"><pose>3.619 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s50"><pose>3.531 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s51"><pose>3.444 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s52"><pose>3.356 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s53"><pose>3.269 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s54"><pose>3.181 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s55"><pose>3.094 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s56"><pose>3.006 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s57"><pose>2.919 -1.000 0.002 0 0 3.1416</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s58"><pose>2.837 -1.019 0.002 0 0 -2.6737</pose>
+        <geometry><box><size>0.114 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s59"><pose>2.800 -1.082 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s60"><pose>2.800 -1.171 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s61"><pose>2.800 -1.259 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s62"><pose>2.800 -1.347 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s63"><pose>2.800 -1.436 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s64"><pose>2.800 -1.524 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s65"><pose>2.800 -1.613 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s66"><pose>2.800 -1.701 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s67"><pose>2.800 -1.789 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s68"><pose>2.800 -1.878 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s69"><pose>2.800 -1.966 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s70"><pose>2.800 -2.055 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s71"><pose>2.800 -2.143 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s72"><pose>2.800 -2.194 0.002 0 0 -1.5708</pose>
+        <geometry><box><size>0.043 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="start"><pose>2.800 -2.200 0.002 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.003</length></cylinder></geometry>
+        <transparency>0.3</transparency><material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material></visual>
+    </link></model>
+    <model name="rectangle">
+      <pose>2.800 -2.200 0.096 0 0 0.0000</pose>
+      <link name="base">
+        <gravity>false</gravity>
+        <inertial><mass>3.0</mass><inertia><ixx>0.03</ixx><iyy>0.03</iyy><izz>0.05</izz></inertia></inertial>
+        <visual name="body"><geometry><cylinder><radius>0.240</radius><length>0.128</length></cylinder></geometry>
+          <material><ambient>0.15 0.45 1.00 1.00</ambient><diffuse>0.15 0.45 1.00 1.00</diffuse></material></visual>
+        <visual name="front"><pose>0.240 0 0.080 0 0 0</pose><geometry><box><size>0.160 0.064 0.032</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="wheel1"><pose>0.138 0.238 -0.048 1.5708 0 2.6180</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <visual name="wheel2"><pose>-0.275 0.000 -0.048 1.5708 0 4.7124</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <visual name="wheel3"><pose>0.138 -0.238 -0.048 1.5708 0 0.5236</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>rectangle_odom</odom_frame><robot_base_frame>rectangle</robot_base_frame><dimensions>2</dimensions>
+        <odom_publish_frequency>50</odom_publish_frequency>
+      </plugin>
+    </model>
+    <model name="zigzag_path"><static>true</static><link name="l">
+      <visual name="s0"><pose>0.035 0.526 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s1"><pose>0.105 0.579 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s2"><pose>0.175 0.631 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s3"><pose>0.245 0.684 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s4"><pose>0.315 0.736 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s5"><pose>0.385 0.789 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s6"><pose>0.455 0.841 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s7"><pose>0.525 0.894 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s8"><pose>0.595 0.946 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s9"><pose>0.665 0.999 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s10"><pose>0.735 1.051 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s11"><pose>0.810 1.070 0.002 0 0 -0.1853</pose>
+        <geometry><box><size>0.111 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s12"><pose>0.885 1.036 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s13"><pose>0.955 0.984 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s14"><pose>1.025 0.931 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s15"><pose>1.095 0.879 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s16"><pose>1.165 0.826 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s17"><pose>1.235 0.774 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s18"><pose>1.305 0.721 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s19"><pose>1.375 0.669 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s20"><pose>1.445 0.616 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s21"><pose>1.515 0.564 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s22"><pose>1.590 0.530 0.002 0 0 -0.1811</pose>
+        <geometry><box><size>0.112 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s23"><pose>1.666 0.549 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s24"><pose>1.737 0.603 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s25"><pose>1.808 0.656 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s26"><pose>1.878 0.709 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s27"><pose>1.949 0.762 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s28"><pose>2.020 0.815 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s29"><pose>2.091 0.868 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s30"><pose>2.162 0.922 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s31"><pose>2.233 0.975 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s32"><pose>2.304 1.028 0.002 0 0 0.6435</pose>
+        <geometry><box><size>0.119 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s33"><pose>2.375 1.073 0.002 0 0 0.4936</pose>
+        <geometry><box><size>0.110 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s34"><pose>2.445 1.066 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s35"><pose>2.515 1.014 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s36"><pose>2.585 0.961 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s37"><pose>2.655 0.909 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s38"><pose>2.725 0.856 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s39"><pose>2.795 0.804 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s40"><pose>2.865 0.751 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s41"><pose>2.935 0.699 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s42"><pose>3.005 0.646 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s43"><pose>3.075 0.594 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.118 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s44"><pose>3.145 0.541 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.117 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="s45"><pose>3.190 0.508 0.002 0 0 -0.6435</pose>
+        <geometry><box><size>0.055 0.03 0.002</size></box></geometry><transparency>0.45</transparency>
+        <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material><cast_shadows>false</cast_shadows></visual>
+      <visual name="start"><pose>0.000 0.500 0.002 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>0.003</length></cylinder></geometry>
+        <transparency>0.3</transparency><material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material></visual>
+    </link></model>
+    <model name="zigzag">
+      <pose>0.000 0.500 0.096 0 0 0.6435</pose>
+      <link name="base">
+        <gravity>false</gravity>
+        <inertial><mass>3.0</mass><inertia><ixx>0.03</ixx><iyy>0.03</iyy><izz>0.05</izz></inertia></inertial>
+        <visual name="body"><geometry><cylinder><radius>0.240</radius><length>0.128</length></cylinder></geometry>
+          <material><ambient>0.20 0.75 0.30 1.00</ambient><diffuse>0.20 0.75 0.30 1.00</diffuse></material></visual>
+        <visual name="front"><pose>0.240 0 0.080 0 0 0</pose><geometry><box><size>0.160 0.064 0.032</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="wheel1"><pose>0.138 0.238 -0.048 1.5708 0 2.6180</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <visual name="wheel2"><pose>-0.275 0.000 -0.048 1.5708 0 4.7124</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <visual name="wheel3"><pose>0.138 -0.238 -0.048 1.5708 0 0.5236</pose>
+          <geometry><cylinder><radius>0.043</radius><length>0.032</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+      </link>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>zigzag_odom</odom_frame><robot_base_frame>zigzag</robot_base_frame><dimensions>2</dimensions>
+        <odom_publish_frequency>50</odom_publish_frequency>
+      </plugin>
+    </model>
+    <model name="legend"><static>true</static><link name="l">
+      <visual name="board"><pose>4.65 1.00 0.60 1.05 0 0</pose>
+        <geometry><plane><normal>0 0 1</normal><size>2.00 1.23</size></plane></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse>
+          <pbr><metal><albedo_map>legend.png</albedo_map></metal></pbr></material>
+      </visual>
+    </link></model>
+  </world>
+</sdf>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>omni_exam</name>
+  <version>0.1.0</version>
+  <description>Final exam Task 3: 3-wheel omni robot IK/FK driving circle, rectangle and zig-zag in Gazebo</description>
+  <maintainer email="student@example.com">student</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

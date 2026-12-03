@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+*.pyc
+_old_versions_v1/
+.ipynb_checkpoints/

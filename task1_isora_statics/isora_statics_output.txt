@@ -1,0 +1,64 @@
+0T1 =
+⎡sin(q₁)   cos(q₁)  0   0⎤
+⎢                        ⎥
+⎢   0         0     -1  0⎥
+⎢                        ⎥
+⎢-cos(q₁)  sin(q₁)  0   0⎥
+⎢                        ⎥
+⎣   0         0     0   1⎦
+1T2 =
+⎡-sin(q₂)  -cos(q₂)  0  0⎤
+⎢                        ⎥
+⎢   0         0      1  0⎥
+⎢                        ⎥
+⎢-cos(q₂)  sin(q₂)   0  0⎥
+⎢                        ⎥
+⎣   0         0      0  1⎦
+2T3 =
+⎡-sin(q₃)  -cos(q₃)  0    0 ⎤
+⎢                           ⎥
+⎢   0         0      -1  -L₁⎥
+⎢                           ⎥
+⎢cos(q₃)   -sin(q₃)  0    0 ⎥
+⎢                           ⎥
+⎣   0         0      0    1 ⎦
+3T4 =
+⎡sin(q₄)  cos(q₄)   0  0⎤
+⎢                       ⎥
+⎢   0        0      1  0⎥
+⎢                       ⎥
+⎢cos(q₄)  -sin(q₄)  0  0⎥
+⎢                       ⎥
+⎣   0        0      0  1⎦
+4T5 =
+⎡1  0  0  L₂⎤
+⎢           ⎥
+⎢0  1  0  0 ⎥
+⎢           ⎥
+⎢0  0  1  0 ⎥
+⎢           ⎥
+⎣0  0  0  1 ⎦
+0T5 position = [L1*sin(q1)*cos(q2) + L2*((sin(q1)*sin(q2)*sin(q3) + cos(q1)*cos(q3))*sin(q4) + sin(q1)*cos(q2)*cos(q4)), L1*sin(q2) + L2*(sin(q2)*cos(q4) - sin(q3)*sin(q4)*cos(q2)), -L1*cos(q1)*cos(q2) + L2*((sin(q1)*cos(q3) - sin(q2)*sin(q3)*cos(q1))*sin(q4) - cos(q1)*cos(q2)*cos(q4))]
+
+tool position at q=0 : [0, 0, -L1 - L2]
+X5 Y5 Z5 at q=0      : [0, 0, -1] [1, 0, 0] [0, -1, 0]
+
+--- 1.1 joint torques (method A) ---
+tau1 = -L2*fz*sin(q2)*sin(q4) - (L1*(fz*sin(q3) - (fx*sin(q4) + fy*cos(q4))*cos(q3)) - L2*fy*cos(q3) + L2*fz*sin(q3)*cos(q4))*cos(q2)
+tau2 = -L1*(fz*cos(q3) + (fx*sin(q4) + fy*cos(q4))*sin(q3)) - L2*fy*sin(q3) - L2*fz*cos(q3)*cos(q4)
+tau3 = L2*fz*sin(q4)
+tau4 = L2*fy
+
+--- 1.2 Jacobian transpose 5J^T (4x3), one row per joint ---
+row 1 : [L1*sin(q4)*cos(q2)*cos(q3), (L1*cos(q4) + L2)*cos(q2)*cos(q3), -L1*sin(q3)*cos(q2) - L2*sin(q2)*sin(q4) - L2*sin(q3)*cos(q2)*cos(q4)]
+row 2 : [-L1*sin(q3)*sin(q4), -(L1*cos(q4) + L2)*sin(q3), -(L1 + L2*cos(q4))*cos(q3)]
+row 3 : [0, 0, L2*sin(q4)]
+row 4 : [0, L2, 0]
+
+A - B = [0, 0, 0, 0] (all 0 = same answer)
+
+example: L1=0.30 m, L2=0.25 m, q=[30,20,-15,45] deg, F=[10,5,-2] N
+  tau1 = 3.9118 N*m
+  tau2 = 2.0681 N*m
+  tau3 = -0.3536 N*m
+  tau4 = 1.25 N*m

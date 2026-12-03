@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!-- Final exam Task 3: flat world + 3-wheel omni robot (kinematic: Gazebo applies the commanded body twist). -->
+<sdf version="1.9">
+  <world name="omni_world">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <scene><shadows>false</shadows><grid>true</grid></scene>   <!-- shadows off: they flicker in the VM -->
+    <light type="directional" name="sun"><cast_shadows>false</cast_shadows><pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><direction>-0.5 0.1 -0.9</direction></light>
+
+    <model name="ground"><static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="omni">
+      <pose>0 0 0.06 0 0 0</pose>
+      <link name="base">
+        <gravity>false</gravity>   <!-- kinematic demo: no contact with the floor -->
+        <inertial><mass>3.0</mass><inertia><ixx>0.03</ixx><iyy>0.03</iyy><izz>0.05</izz></inertia></inertial>
+        <visual name="body"><geometry><cylinder><radius>0.15</radius><length>0.08</length></cylinder></geometry>
+          <material><ambient>0.96 0.64 0.38 1</ambient><diffuse>0.96 0.64 0.38 1</diffuse></material></visual>
+        <visual name="front"><pose>0.14 0 0.05 0 0 0</pose><geometry><box><size>0.08 0.03 0.02</size></box></geometry>
+          <material><ambient>1 0 0 1</ambient><diffuse>1 0 0 1</diffuse></material></visual>
+        <!-- 3 omni wheels at L = 0.172 m, at 60, 180, -60 deg (same as J rows), radius 0.027 m -->
+        <visual name="wheel1"><pose>0.086 0.149 -0.03 1.5708 0 2.618</pose>
+          <geometry><cylinder><radius>0.027</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient></material></visual>
+        <visual name="wheel2"><pose>-0.172 0 -0.03 1.5708 0 -1.5708</pose>
+          <geometry><cylinder><radius>0.027</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient></material></visual>
+        <visual name="wheel3"><pose>0.086 -0.149 -0.03 1.5708 0 0.5236</pose>
+          <geometry><cylinder><radius>0.027</radius><length>0.02</length></cylinder></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient></material></visual>
+      </link>
+      <!-- body twist from /model/omni/cmd_vel (bridged from ROS /omni/cmd_vel) -->
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>odom</odom_frame><robot_base_frame>omni</robot_base_frame><dimensions>2</dimensions>
+        <odom_publish_frequency>50</odom_publish_frequency>
+      </plugin>
+    </model>
+  </world>
+</sdf>
